@@ -42,7 +42,7 @@ document.addEventListener('submit', event => {
       return;
     }
     if (role === 'admin') {
-      window.location.assign(new URL('admin/dashboard.html', siteBase).href);
+      window.location.assign(new URL('dashboard.html', window.location.href).href);
       return;
     }
     if (loginForm.dataset.redirect) {
