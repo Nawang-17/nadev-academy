@@ -3,6 +3,11 @@ const demoAccounts = {
   mentor: { email: 'mentor@nadev.test', password: 'NadevMentor!2026', label: 'Mentor' }
 };
 
+const siteBase = new URL(
+  /\/(?:admin|mentor)\/login\.html$/.test(window.location.pathname) ? '../' : './',
+  window.location.href
+);
+
 document.querySelectorAll('.role-login').forEach(form => {
   const account = demoAccounts[form.dataset.role];
   if (!account) return;
@@ -32,10 +37,13 @@ document.addEventListener('submit', event => {
       return;
     }
     if (role === 'mentor') {
-      window.location.href = 'mentor/dashboard.html';
+      window.location.assign(new URL('mentor/dashboard.html', siteBase).href);
       return;
     }
-    if (loginForm.dataset.redirect) window.location.href = loginForm.dataset.redirect;
+    if (loginForm.dataset.redirect) {
+      const destination = loginForm.dataset.redirect.replace(/^\.\//, '');
+      window.location.assign(new URL(destination, siteBase).href);
+    }
     return;
   }
   if (!event.target.matches('.demo-form')) return;

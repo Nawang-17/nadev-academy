@@ -1,3 +1,4 @@
 .mentor-shell{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh;background:#0b1421}.mentor-shell .portal-sidebar{background:#142233}.mentor-shell .portal-card{border-radius:2px}.mentor-shell .portal-title .button{min-height:39px}.mentor-shell .assignment-feedback{width:100%;height:80px;padding:10px;border:1px solid var(--page-line);font:10px var(--sans)}
 @media(max-width:900px){.mentor-shell{grid-template-columns:200px minmax(0,1fr)}}
 @media(max-width:640px){.mentor-shell{display:block}}
+@media(max-width:640px){.mentor-shell .portal-sidebar{position:fixed;z-index:12;left:-255px;top:0;bottom:0;width:238px;transition:left .2s;box-shadow:10px 0 40px #0002}.mentor-shell .portal-sidebar.open{left:0}}

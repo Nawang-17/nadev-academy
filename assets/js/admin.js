@@ -16,7 +16,10 @@ document.addEventListener('submit', event => {
       message.textContent = 'Email atau password demo admin tidak cocok.';
       return;
     }
-    if (loginForm.dataset.redirect) window.location.assign(new URL(loginForm.dataset.redirect, window.location.href).href);
+    if (loginForm.dataset.redirect) {
+      const siteBase = new URL('../', window.location.href);
+      window.location.assign(new URL('admin/dashboard.html', siteBase).href);
+    }
     return;
   }
   if (!event.target.matches('.demo-form')) return;
