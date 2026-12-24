@@ -1,6 +1,7 @@
 const demoAccounts = {
   member: { email: 'member@nadev.test', password: 'NadevMember!2026', label: 'Anggota kursus' },
-  mentor: { email: 'mentor@nadev.test', password: 'NadevMentor!2026', label: 'Mentor' }
+  mentor: { email: 'mentor@nadev.test', password: 'NadevMentor!2026', label: 'Mentor' },
+  admin: { email: 'admin@nadev.test', password: 'NadevAdmin!2026', label: 'Admin' }
 };
 
 const siteBase = new URL(
@@ -38,6 +39,10 @@ document.addEventListener('submit', event => {
     }
     if (role === 'mentor') {
       window.location.assign(new URL('mentor/dashboard.html', siteBase).href);
+      return;
+    }
+    if (role === 'admin') {
+      window.location.assign(new URL('admin/dashboard.html', siteBase).href);
       return;
     }
     if (loginForm.dataset.redirect) {
