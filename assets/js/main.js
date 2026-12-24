@@ -29,7 +29,7 @@ const adminNav = [['dashboard','◫'],['courses','▤'],['categories','◈'],['l
 const pretty = (value) => value.replaceAll('-', ' ').replace(/\b\w/g, c => c.toUpperCase());
 const toast = (message) => { const node=document.createElement('div'); node.className='toast'; node.textContent=message; document.body.append(node); setTimeout(()=>node.remove(),2600); };
 const path = location.pathname.split('/').filter(Boolean);
-const area = path.length > 1 && ['student','admin'].includes(path[0]) ? path[0] : 'public';
+const area = path.find(segment => ['student','admin'].includes(segment)) || 'public';
 const slug = path.length > 1 ? path.at(-1).replace(/\.html$/,'') : (path.at(-1)||'courses').replace(/\.html$/,'');
 const titleCase = (s) => pretty(s);
 
