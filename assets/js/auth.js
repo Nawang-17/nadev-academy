@@ -45,6 +45,10 @@ document.addEventListener('submit', event => {
       window.location.assign(new URL('dashboard.html', window.location.href).href);
       return;
     }
+    if (role === 'member') {
+      window.location.assign(new URL('student/dashboard.html', window.location.href).href);
+      return;
+    }
     if (loginForm.dataset.redirect) {
       const destination = loginForm.dataset.redirect.replace(/^\.\//, '');
       window.location.assign(new URL(destination, siteBase).href);
