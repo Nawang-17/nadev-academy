@@ -1,0 +1,2 @@
+/* Shared small-screen adjustments. */
+@media(max-width:640px){.feature-row{grid-template-columns:1fr}.section-heading{gap:12px}.public-hero:after{right:-200px}}
